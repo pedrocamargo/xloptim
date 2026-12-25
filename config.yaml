@@ -1,6 +1,6 @@
 baseURL: https://www.xl-optim.com/
 
-languageCode: en-us
+locale: en-us
 title: "XL-Optim"
 theme: "toha"
 
@@ -8,7 +8,7 @@ theme: "toha"
 # For any more details, you can check the official documentation: https://gohugo.io/content-management/multilingual/
 languages:
   en:
-    languageName: English
+    label: English
     weight: 1
 
 # Control TOC depth

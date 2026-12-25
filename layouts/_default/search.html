@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="wrap block">
+  <div class="list-head">
+    <h1>Search</h1>
+    {{ partial "search-form.html" . }}
+  </div>
+  <div class="cards" id="search-results">
+    <script id="search-result-template" type="text/x-js-template">
+      <a class="post-card" href="${link}">
+        <time>${date}</time>
+        <h3>${title}</h3>
+        <div class="excerpt" id="summary-${key}">${snippet}…</div>
+      </a>
+    </script>
+  </div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "/js/jquery-3.4.1.min.js" | relURL }}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.0/fuse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js"></script>
+<script src="{{ "/js/search.js" | relURL }}"></script>
+{{ end }}

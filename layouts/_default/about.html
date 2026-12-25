@@ -1,52 +1,6 @@
-{{ define "header" }}
-<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Title }}{{ end }}" />
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/atom-one-dark.min.css"
-/>
-<link rel="stylesheet" href="{{ "/css/layouts/single.css" | relURL }}"/>
-<link rel="stylesheet" href="{{ "/css/navigators/sidebar.css" | relURL }}">
-<!--================= custom style overrides =========================-->
-<link rel="stylesheet" href="{{ "/css/style.css" | relURL }}"/>
-{{ end }}
-
-{{ define "navbar" }}
-    {{ partial "navigators/navbar-3.html" . }}
-{{ end }}
-
-{{ define "content" }}
-<section class="content-section about-section mt-5" id="content-section">
-  <div class="content">
-      <div class="page-content">
-        <h1 class="text-center mb-4">{{ .Title }}</h1>
-        {{ .Content }}
-      </div>
-  </div>
-  <!--scroll back to top-->
-  <a id="scroll-to-top" class="btn"><i class="fas fa-chevron-circle-up"></i></a>
-  {{ if .IsTranslated }}
-    {{ partial "navigators/floating-lang-selector.html" . }}
-  {{ end }}
-</section>
-{{ end }}
-
-
-
-{{ define "scripts" }}
-
-<script src="{{ "/js/single.js" | relURL }}"></script>
-<script>
-  hljs.initHighlightingOnLoad();
-</script>
-
-<!-------------- Enable Math support for this page  ---------------->
-{{ if .Params.math }}
-    {{ partial "math.html" . }}
-{{ end }}
-
-<!-------------- Enable mermaid support for this page  ---------------->
-{{ if .Params.mermaid }}
-    {{ partial "mermaid.html" . }}
-{{ end }}
-
+{{ define "main" }}
+<article class="wrap block about">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+</article>
 {{ end }}

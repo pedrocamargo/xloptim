@@ -1,8 +1,6 @@
-<!DOCTYPE html>
-{{ template "_internal/google_analytics.html" . }}
-<html lang="{{ .Site.Language.Lang }}">
-  <head>
-  <!-- Google tag (gtag.js) -->
+{{ define "head" }}
+{{ if hugo.IsProduction }}
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJC3CXCMPT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,97 +9,47 @@
 
   gtag('config', 'G-NJC3CXCMPT');
 </script>
-    <title>{{- .Site.Title -}}</title>
-    {{ $siteDescription := .Site.Params.description }}
-    {{ if (index .Site.Data .Site.Language.Lang).site }}
-      {{ $siteConfig := (index .Site.Data .Site.Language.Lang).site }}
-      {{ if $siteConfig.description }}
-        {{ $siteDescription = $siteConfig.description }}
-      {{ end }}
+{{ end }}
+{{ end }}
+
+{{ define "main" }}
+{{ $author := hugo.Data.en.author }}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>{{ $author.greeting }} {{ $author.nickname }}</h1>
+      <p>{{ delimit $author.summary ". " }}.</p>
+      <a class="button" href="{{ "/posts/" | relURL }}">Read the posts</a>
+      <a class="button outline" href="{{ "/about/" | relURL }}">About me</a>
+    </div>
+    <img src="{{ ((resources.Get $author.image).Fill "520x520 q85").RelPermalink }}" width="260" height="260" alt="{{ $author.name }}" />
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>Latest posts</h2><a href="{{ "/posts/" | relURL }}">All posts</a></div>
+  <div class="cards">
+    {{ range first 3 (where (where site.RegularPages "Section" "posts") "Layout" "!=" "search") }}
+      {{ partial "cards/post.html" . }}
     {{ end }}
-    <meta name="description" content="{{ $siteDescription }}" />
-    
-    <!-- import common headers -->
-    {{- partial "header.html" . -}}
-    {{- partial "opengraph.html" . -}}
+  </div>
+</section>
 
-    <!-- import index page specific headers -->
-    <link rel="stylesheet" href="{{ "/css/sections/home.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/about.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/skills.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/experiences.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/education.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/projects.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/recent-posts.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/achievements.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/accomplishments.css" | relURL }}"/>
-    <link rel="stylesheet" href="{{ "/css/sections/publications.css" | relURL }}"/>
-
-    <!--================= custom style overrides =========================-->
-    <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}"/>
-    
-    <!--================= add analytics if enabled =========================-->
-    {{- partial "analytics.html" . -}}
-  </head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJC3CXCMPT"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-NJC3CXCMPT');
-  </script>
-  <body data-spy="scroll" data-target="#top-navbar" data-offset="100">
-
-    <!--- NAVBAR ------------------------->
-    {{- partial "navigators/navbar.html" . -}}
-
-    <!--- ADD HOME SECTION ---------------->
-    {{- partial "sections/home.html" . -}}
-
-    <!--- ADD OPTIONAL SECTIONS ----------->
-    {{ $sections:= site.Data.sections }}
-    {{ if (index site.Data site.Language.Lang).sections }}
-      {{ $sections = (index site.Data site.Language.Lang).sections }}
+<section class="wrap block">
+  <div class="block-head"><h2>Woodworking</h2><a href="{{ "/gallery/" | relURL }}">All projects</a></div>
+  <div class="cards">
+    {{ range first 3 (sort (where site.RegularPages "Section" "gallery") "Weight" "desc") }}
+      {{ partial "cards/woodwork.html" . }}
     {{ end }}
+  </div>
+</section>
 
-    {{ if $sections }}
-      {{ $background:= "bg-white"}}
-      {{ range sort $sections "section.weight" }}
-        {{ if .section.enable }}
-          <div class="container-fluid section-holder d-flex {{ $background }}">
-            {{ if .section.template }}
-              {{- partial .section.template . -}}
-            {{ else }}
-              {{- partial (printf "sections/%s.html" (replace (lower .section.id) " " "-")) . -}}
-            {{ end }}
-          </div>
-          <!--- alter background color for next section --->
-          {{ if eq $background "bg-white" }}
-            {{ $background = "bg-dimmed" }}
-          {{ else }}
-            {{ $background = "bg-white" }}
-          {{end}}
-        {{ end }}
-      {{ end }}
-    {{ end }}
-
-    <!--- ADD FOOTER ----------------------->
-    {{ $footerTemplate:= site.Params.footer.template | default "footer.html" }}
-    {{- partial $footerTemplate . -}}
-
-    <!--- ADD COMMON SCRIPTS --------------->
-    {{ partial "scripts.html" . }}
-
-    <!--- ADD INDEX PAGE SPECIFIC SCRIPTS -->
-    <script src="{{ "/js/itype.min.js" | relURL }}"></script>
-    <script src="{{ "/js/github-button.js" | relURL }}"></script>
-    <script src="{{ "/js/home.js" | relURL }}"></script>
-    <script src="{{ "/js/jquery.filterizr.min.js" | relURL }}"></script>
-
-    <!------ ADD SUPPORT LINKS -------->
-    {{- partial "misc/support.html" . -}}
-
-  </body>
-</html>
+{{ range sort hugo.Data.en.sections "section.weight" }}
+  {{ if .section.enable }}
+  <section class="wrap block" id="{{ .section.id }}">
+    <h2>{{ .section.name }}</h2>
+    {{ partial (printf "sections/%s.html" .section.id) . }}
+  </section>
+  {{ end }}
+{{ end }}
+{{ end }}

@@ -13,7 +13,7 @@ section:
 skills:
   - name: Transport Model Development
     # logo: /images/sections/skills/kubernetes.png
-    summary: "Development of complete demand models, particularly demand models and the sofware that implements them"
+    summary: "Development of complete demand models, particularly demand models and the software that implements them"
     # url: "https://kubernetes.io/"
 
   - name: Freight modelling

@@ -1,0 +1,5 @@
+{{ $image := resources.Get (printf "gallery/%s" .Params.featured_image) }}
+<a class="wood-card" href="{{ .RelPermalink }}">
+  <img src="{{ ($image.Fill "720x480 Center").RelPermalink }}" width="720" height="480" alt="" loading="lazy" />
+  <span>{{ .Title }}</span>
+</a>

@@ -1,6 +1,6 @@
 # section information
 section:
-  name: Experiences
+  name: Roles
   id: experiences
   enable: true
   weight: 3
@@ -11,33 +11,18 @@ section:
 # Your experiences
 experiences:
   - company:
-      name: Argonne National Laboratory
-      url: "https://vms.taps.anl.gov/tools/polaris/"
-      location: Chicago, Illinois, United States (remote)
-      # company overview
-      # overview: Example Co. is a widely recognized company for cloud-native development. It builds tools for Kubernetes.
-    positions:
-      - designation: Senior Researcher
-        start: May 2020
-        # don't provide end date if you are currently working there. It will be replaced by "Present"
-        # end: Dec 2020
-        # give some points about what was your responsibilities at the company.
-        responsibilities:
-          - I am part of the team developing the modeling platform Polaris and its associated metropolitan models, to date focusing mostly on the supply data model and software engineering
-
-  - company:
       name: Outer Loop Consulting
       url: "https://www.outerloop.io"
       location: Brisbane, Australia
       # overview: About the company
     positions:
-      - designation: Director
+      - designation: Founder and Managing Director
         start: Jun 2019
         # end: May 2017
         responsibilities:
-          - Leading the Transport model development practice
-          - Business Development
           - Company management
+          - Business Development
+          - Freight modelling practice lead
 
   - company:
       name: AequilibraE
@@ -52,16 +37,19 @@ experiences:
           - Developing an open source transportation modeling software www.aequilibrae.com
 
   - company:
-      name: PHYLA.earth
-      url: "https://www.phyla.earth"
-      location: Zambia (remote)
-      # overview: About the company
+      name: Argonne National Laboratory
+      url: "https://vms.taps.anl.gov/tools/polaris/"
+      location: Chicago, Illinois, United States (remote)
+      # company overview
+      # overview: Example Co. is a widely recognized company for cloud-native development. It builds tools for Kubernetes.
     positions:
-      - designation: Associate
-        start: Jun 2021
-        # end: Jan 2016
+      - designation: Senior Researcher
+        start: May 2020
+        # don't provide end date if you are currently working there. It will be replaced by "Present"
+        # end: Dec 2020
+        # give some points about what was your responsibilities at the company.
         responsibilities:
-          # - 
+          - I am part of the team developing the modeling platform Polaris and its associated metropolitan models, to date focusing mostly on the supply data model and software engineering
 
   - company:
       name: Subscribbe

@@ -1,62 +1,107 @@
 name: Deploy site to GitHub Pages
 
+# Every run builds the site. Runs on main publish it to the gh-pages branch, which GitHub Pages serves; a pull request
+# from this repository gets a preview there, under pr-preview/pr-<number>/, until it closes.
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Only superseded pull request builds are cancelled, so that a deployment always finishes
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-defaults:
-  run:
-    shell: bash
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    name: Build the site
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
-          fetch-depth: 0
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+      - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.125.0'
-          extended: true
+          hugo-version: '0.173.1'
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-
-      - name: Build site with Hugo
-        env:
-          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
-          HUGO_ENVIRONMENT: production
+      - name: Build
+        if: github.event_name != 'pull_request'
         run: hugo --minify
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
+      # Links and images in the content start at the site's root; canonifyURLs moves them to the preview's address
+      - name: Build for the preview
+        if: github.event_name == 'pull_request'
+        env:
+          HUGO_CANONIFYURLS: true
+        run: hugo --minify --environment preview --baseURL https://www.xl-optim.com/pr-preview/pr-${{ github.event.number }}/
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public
+          retention-days: 1
+
+  publish:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/main'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pages
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      # Served as it is, not through Jekyll
+      - run: touch site/.nojekyll
+
+      # Rebased onto gh-pages rather than force-pushed, and keeping pr-preview/, so that no preview is lost
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: site
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
+
+  # Not for pull requests from forks, whose token can't write to this repository
+  preview:
+    name: Preview on GitHub Pages
+    if: >-
+      !cancelled() && github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && (needs.build.result == 'success' || github.event.action == 'closed')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      deployments: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - if: github.event.action != 'closed'
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      # Deploys on every push, comments the link, and removes the preview on closing
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: site
+          pages-base-url: www.xl-optim.com
+          wait-for-pages-deployment: true
+          qr-code: "false"
