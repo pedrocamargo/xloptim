@@ -1,4 +1,4 @@
-{{- $site := site.Data.en.site -}}
+{{- $site := hugo.Data.en.site -}}
 {{- $description := $site.description -}}
 {{- if not .IsHome -}}
   {{- $description = .Description | default (.Summary | plainify | htmlUnescape | truncate 160) | default .Title -}}

@@ -11,7 +11,7 @@
 {{ end }}
 
 {{ define "main" }}
-{{ $author := site.Data.en.author }}
+{{ $author := hugo.Data.en.author }}
 <section class="hero">
   <div class="wrap">
     <div>
@@ -42,7 +42,7 @@
   </div>
 </section>
 
-{{ range sort site.Data.en.sections "section.weight" }}
+{{ range sort hugo.Data.en.sections "section.weight" }}
   {{ if .section.enable }}
   <section class="wrap block" id="{{ .section.id }}">
     <h2>{{ .section.name }}</h2>
