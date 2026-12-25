@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Spatialite and Python in 2020 | XL-Optim</title><meta name=description content="Spatialite is one of those pieces of software that make you scratch your head when you realize it is the work of a single person and without huge support from …"><meta property="og:site_name" content="XL-Optim"><meta property="og:title" content="Spatialite and Python in 2020"><meta property="og:description" content="Spatialite is one of those pieces of software that make you scratch your head when you realize it is the work of a single person and without huge support from …"><meta property="og:url" content="https://www.xl-optim.com/pr-preview/pr-16/spatialite-and-python-in-2020/"><meta property="og:type" content="article"><meta property="og:image" content="https://www.xl-optim.com/pr-preview/pr-16/images/author/pedro.jpg"><meta name=robots content="noindex"><link rel=preload href=https://www.xl-optim.com/pr-preview/pr-16/google-fonts/Mulish/Mulish-VariableFont_wght.ttf as=font type=font/ttf crossorigin><link rel=stylesheet href=https://www.xl-optim.com/pr-preview/pr-16/css/style.css></head><body><header class=site-head><nav class=wrap aria-label=Main><a class=brand href=https://www.xl-optim.com/pr-preview/pr-16/>XL-Optim</a>
+<button id=menu-toggle type=button aria-expanded=false aria-controls=menu>Menu</button><div id=menu><a href=https://www.xl-optim.com/pr-preview/pr-16/posts/ class=active>Posts</a>
+<a href=https://www.xl-optim.com/pr-preview/pr-16/#experiences>Roles</a>
+<a href=https://www.xl-optim.com/pr-preview/pr-16/#publications>Publications</a>
+<a href=https://www.xl-optim.com/pr-preview/pr-16/gallery/>Woodworking</a>
+<a href=https://www.xl-optim.com/pr-preview/pr-16/about/>About</a></div></nav></header><script>{const t=document.getElementById("menu-toggle"),e=document.getElementById("menu"),n=n=>{e.classList.toggle("open",n),t.setAttribute("aria-expanded",n)};t.addEventListener("click",()=>n(!e.classList.contains("open"))),e.addEventListener("click",()=>n(!1))}</script><main><div class="wrap post"><article><h1>Spatialite and Python in 2020</h1><div class=byline><img src=https://www.xl-optim.com/pr-preview/pr-16/images/author/pedro_hu_c924f607849cfc85.jpg width=48 height=48 alt>
+<span>Pedro Camargo, Ph.D.</span>
+<time datetime=2020-06-02>June 2, 2020</time></div><div class=prose><p><a href=https://www.gaia-gis.it/fossil/libspatialite/index>Spatialite </a>is one of those pieces of software that make you scratch your head when you realize it is the work of a single person and without huge support from major sponsors. The portability and power provided by that piece of software are just mind-boggling and seriously underappreciated.</p><p>Spatialite is also a cornerstone of AequilibraE’s infrastructure and the heart of its network editing features. However, getting it to work with Python is not easy, especially on Windows.</p><p>Because it has taken me so long to figure out how to work with Spatialite in Python and there very little I could find out there in terms of actual solutions and/or tutorials on the topic, I have decided to write this quick blog post to document the exact solution and have it for a future reference, as much for others as for me.</p><p>There are three different situations I address here:</p><ol><li>Working on Ubuntu Linux</li><li>Working on Windows</li><li>Setting up GitHub’s code test runners (GitHub Actions).</li></ol><h2 id=ubuntu-linux-setup>Ubuntu Linux setup</h2><p>Setting Spatialite in Linux is rather simple if you do not require the functionality provided by <a href=http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.3.0.html>LWGEOM</a>, as that is not included in the libspatialite binaries available to install directly in Ubuntu.</p><pre tabindex=0><code>sudo apt-get install libsqlite3-mod-spatialite
+sudo apt-get install -y libspatialite-dev
+sudo ln -s /usr/lib/x86_64-linux-gnu/mod_spatialite.so /usr/lib/x86_64-linux-gnu/mod_spatialite
+pip3 install spatialite pysqlite3-binary
+</code></pre><p>After installing the libraries above, a few details need to be observed in your Python code in order to make full use of Spatialite</p><pre tabindex=0><code>import pysqlite3 as sqlite3
+
+conn = sqlite3.connect(&#39;path/to/file&#39;)
+conn.enable_load_extension(True)
+conn.load_extension(&#34;mod_spatialite&#34;)
+</code></pre><p>If you already use SQLite in Python, it is likely that you are wondering why I imported pysqlite3 (the pysqlite3-binary package) and not sqlite3 directly. That is necessary because the sqlite3.dll shipped with Python does not include the RTree extension for Spatialite, and that extension is necessary for spatial indices to work.</p><h2 id=windows-setup>Windows Setup</h2><p>Setting up Spatialite on Windows is a bit more convoluted than it is on Linux, but it comes with access to the <a href=http://www.gaia-gis.it/gaia-sins/spatialite-sql-5.0.0.html>latest version </a>of Spatialite (not yet officially released) and all of its features.</p><p>Just like it happened in the Linux case, we need to get Spatialite installed and to replace the SQLite3 version we are using from Python, but the way of getting it done changes substantially.</p><p>First of all, you should download the compiled binary filed from the project’s <a href=http://www.gaia-gis.it/gaia-sins/>home-page</a> and unpack it in your system (I always use the <em>NEW-GENERATION</em> binaries). On mine, it looks like this:</p><p><img src=https://www.xl-optim.com/pr-preview/pr-16/img/spatialite_unpacked.png alt="spatialite unpacked"></p><p>Now, there are two possibilities for loading Spatialite wiht your Python code:</p><ol><li>Dynamically add your Spatialite address FOLDER to your environment</li></ol><pre tabindex=0><code>import sqlite3
+import os
+
+spatialite_path = &#39;c:/path/to/spatialite/folder&#39;
+# e.g. spatialite_path  = &#39;C:/Users/pedro/Documents/mod_spatialite-NG-win-amd64
+os.environ[&#39;PATH&#39;] = spatialite_path + &#39;;&#39; + os.environ[&#39;PATH&#39;]
+
+conn = sqlite3.connect(&#39;path/to/file&#39;)
+conn.enable_load_extension(True)
+conn.load_extension(&#34;mod_spatialite&#34;)
+</code></pre><ol start=2><li>Add the path to the Spatialite folder to the system’s path and assume that the system will know Spatialite from that time forth</li></ol><p><img src=https://www.xl-optim.com/pr-preview/pr-16/img/environment_variables_blurred-1024x438.png alt="Env variables"></p><p>The Python code is, obviously, a little simpler in this case.</p><pre tabindex=0><code>import sqlite3
+conn = sqlite3.connect(&#39;path/to/file&#39;)
+conn.enable_load_extension(True)
+conn.load_extension(&#34;mod_spatialite&#34;)
+</code></pre><p>Stopping here allows you quite a bit of latitude with Spatialite, but all operations that rely on spatial indices will still be out of reach, as the Sqlite3.dll shipped with Python does does include RTree. Fixing this issue, however, is not difficult. This is just a matter of replacing the sqlite3.dll in your main Python installation (virtual environments do not have their own).</p><p>While you can compile your own SQLite3.dll, it is also possible to just download a fully-featured DLL from the <a href=https://sqlite.org/download.html>SQLite website</a>. At the time of writing of this post, the latest versions available were for SQLite version 3.32.1, available for <a href=https://sqlite.org/2020/sqlite-dll-win32-x86-3320100.zip>x86</a> and <a href=https://sqlite.org/2020/sqlite-dll-win64-x64-3320100.zip>x64</a> (available under <strong>Precompiled Binaries for Windows</strong>).</p><p>After downloading the appropriate file, you can simply replace the DLL in your system (might be located at a place such as C:\Python37\DLLs). Replacing this DLL does not impact your Python code.</p><p>Do this at your own risk, and remember to back it up the original DLL first.</p><h2 id=github-actions-configuration>Github Actions configuration</h2><p>If you are trying to run automated tests on your code using <a href=https://github.com/features/actions>GitHub Actions</a> (what a brilliant resource, BTW), you will have to replace the SQLite3.dll before running your tests, which can be done on its own workflow phase, but you need to figure out where is the Python installation you are using coming from.</p><p>As far as I have been able to determine, all Python installations are located under ‘C:/hostedtoolcache/windows/Python’, and at the time of writing, the exact locations are the following.</p><p><img src=https://www.xl-optim.com/pr-preview/pr-16/img/Python_install_WindowsRunner.png alt="Windows Runner"></p><p>Implementing this solution is rather easy, as I unpack Spatialite to the root drive and replace the SQLite3.dll in all Python versions available (I have never tested it with Python 2.7).</p><pre tabindex=0><code>import urllib.request
+import zipfile
+from os.path import join
+from os import walk
+
+pth = &#39;https://github.com/AequilibraE/aequilibrae/releases/download/V0.6.0.post1/mod_spatialite-NG-win-amd64.zip&#39;
+outfolder = &#39;C:/&#39;
+dest_path = join(outfolder, &#34;mod_spatialite-NG-win-amd64.zip&#34;)
+urllib.request.urlretrieve(pth, dest_path)
+zipfile.ZipFile(dest_path).extractall(outfolder)
+
+# We now set sqlite. Only needed in thge windows server in Github
+pth = &#39;https://sqlite.org/2020/sqlite-dll-win64-x64-3320100.zip&#39;
+outfolder = &#39;C:/&#39;
+zip_path64 = join(outfolder, &#34;sqlite-dll-win64-x64-3320100.zip&#34;)
+urllib.request.urlretrieve(pth, zip_path64)
+
+root = &#39;C:/hostedtoolcache/windows/Python/&#39;
+file = &#39;sqlite3.dll&#39;
+for d, subD, f in walk(root):
+    if file in f:
+        if &#39;x64&#39; in d:
+            zipfile.ZipFile(zip_path64).extractall(d)
+</code></pre><p>With this setup done, it is just a matter of adding the root <em>C:\</em> drive to the environment variables in the setup phase of all tests requiring Spatialite, and you are golden.</p><p>The GitHub workflow that leverages this setup looks something like this:</p><pre tabindex=0><code>name: Tests on Windows
+
+on: [pull_request]
+
+jobs:
+  testing:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python-version: [ &#39;3.6&#39;, &#39;3.7&#39;, &#39;3.8&#39;]
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set Python environment
+      uses: actions/setup-python@v1
+      with:
+        python-version: ${{ matrix.python-version }}
+        architecture: x64
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -p
+        pip install pytest shapely
+
+    - name: Sets up Sqlite and Spatialite
+      run: |
+        cd tests
+        python setup_windows_spatialite.py
+        cd ..
+
+    - name: Runs test
+      run: |
+        python -m pytest
+</code></pre><p>In case you are running tests on Linux, there is no fidgeting needed, but you will be constrained by the limitations mentioned above.</p><h2 id=conclusion>Conclusion</h2><p>This is embarrassingly <em>hacky</em>, but it works. And I have also not found any other alternative so far.</p><p>Do you know of a better way? Let me know!!</p></div><nav class=prev-next aria-label="More posts"><a href=https://www.xl-optim.com/pr-preview/pr-16/struggling-for-relevance-in-the-age-of-covid-19/><span>Older</span>Struggling for relevance in the age of COVID-19</a>
+<a class=next href=https://www.xl-optim.com/pr-preview/pr-16/transponet/><span>Newer</span>Editing Transportation networks in GIS</a></nav></article><aside><h2>On this page</h2><nav id=TableOfContents><ul><li><a href=#ubuntu-linux-setup>Ubuntu Linux setup</a></li><li><a href=#windows-setup>Windows Setup</a></li><li><a href=#github-actions-configuration>Github Actions configuration</a></li><li><a href=#conclusion>Conclusion</a></li></ul></nav><h2>Recent posts</h2><ul><li><a href=https://www.xl-optim.com/pr-preview/pr-16/osm_traffic_lights/>Traffic lights for the entire world</a></li><li><a href=https://www.xl-optim.com/pr-preview/pr-16/high_performance_ipf/>Software performance - Back to the basics</a></li><li><a href=https://www.xl-optim.com/pr-preview/pr-16/aequilibrae_1.0/>My oldest child got a college scholarship</a></li><li><a href=https://www.xl-optim.com/pr-preview/pr-16/manual_work_for_a_transportation_scientist/>Woodwork for a transportation scientist</a></li><li><a href=https://www.xl-optim.com/pr-preview/pr-16/we-need-to-talk-about-the-trust-we-put-on-software/>We need to talk about the trust we put on software</a></li><li><a href=https://www.xl-optim.com/pr-preview/pr-16/aequilibrae-embraces-pandas/>AequilibraE embraces Pandas</a></li></ul></aside></div></main><footer class=site-foot><div class=wrap><span>© 2026 Pedro Camargo, Ph.D.</span>
+<span class=links><a href=mailto:pedro@outerloop.io>pedro@outerloop.io</a>
+<a href=https://github.com/pedrocamargo>GitHub</a>
+<a href=https://www.linkedin.com/in/pedrocamargo>LinkedIn</a>
+<a href=https://www.xl-optim.com/pr-preview/pr-16/index.xml>RSS</a></span></div></footer></body></html>
