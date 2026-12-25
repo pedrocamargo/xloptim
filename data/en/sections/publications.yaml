@@ -1,6 +1,6 @@
 # section information
 section:
-  name: Publications
+  name: Publications (Journals)
   id: publications
   enable: true
   weight: 6

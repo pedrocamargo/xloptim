@@ -11,21 +11,6 @@ section:
 # Your experiences
 experiences:
   - company:
-      name: Argonne National Laboratory
-      url: "https://vms.taps.anl.gov/tools/polaris/"
-      location: Chicago, Illinois, United States (remote)
-      # company overview
-      # overview: Example Co. is a widely recognized company for cloud-native development. It builds tools for Kubernetes.
-    positions:
-      - designation: Senior Researcher
-        start: May 2020
-        # don't provide end date if you are currently working there. It will be replaced by "Present"
-        # end: Dec 2020
-        # give some points about what was your responsibilities at the company.
-        responsibilities:
-          - I am part of the team developing the modeling platform Polaris and its associated metropolitan models, to date focusing mostly on the supply data model and software engineering
-
-  - company:
       name: Outer Loop Consulting
       url: "https://www.outerloop.io"
       location: Brisbane, Australia
@@ -50,6 +35,21 @@ experiences:
         # end: Jan 2016
         responsibilities:
           - Developing an open source transportation modeling software www.aequilibrae.com
+
+  - company:
+      name: Argonne National Laboratory
+      url: "https://vms.taps.anl.gov/tools/polaris/"
+      location: Chicago, Illinois, United States (remote)
+      # company overview
+      # overview: Example Co. is a widely recognized company for cloud-native development. It builds tools for Kubernetes.
+    positions:
+      - designation: Senior Researcher
+        start: May 2020
+        # don't provide end date if you are currently working there. It will be replaced by "Present"
+        # end: Dec 2020
+        # give some points about what was your responsibilities at the company.
+        responsibilities:
+          - I am part of the team developing the modeling platform Polaris and its associated metropolitan models, to date focusing mostly on the supply data model and software engineering
 
   - company:
       name: Subscribbe
