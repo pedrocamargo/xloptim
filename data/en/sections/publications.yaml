@@ -21,9 +21,34 @@ buttons:
 
 # your publications
 publications:
+  - title: Synthesizing activity locations in the context of integrated activity-based models
+    publishedIn:
+      name: Journal of Transport and Land Use 18 (1), 197-220.
+      date: 2025
+    authors:
+      - name: Natalia Zuniga-Garcia
+      - name: Pedro Camargo
+        url: https://www.linkedin.com/in/pedrocamargo/
+    paper:
+      summary: Activity-based models need to know where activities can take place, and that data is often missing. This paper estimates the number of locations by land-use type for U.S. cities, using open data and a Bayesian zero-inflated regression calibrated on Southern California.
+      url: https://doi.org/10.5198/jtlu.2025.2291
+
+  - title: Freight Operational Characteristics Mined from Anonymous Mobile Sensor Data
+    publishedIn:
+      name: Transportation Research Record 2677 (9), 236-247.
+      date: 2023
+    authors:
+      - name: Taslima Akter
+      - name: Sarah Hernandez
+      - name: Pedro Camargo
+        url: https://www.linkedin.com/in/pedrocamargo/
+    paper:
+      summary: Presents algorithms that identify truck stops, paths and trips from anonymous GPS records, and a logit model that uses the resulting operating patterns to infer the commodity each truck carries.
+      url: https://doi.org/10.1177/03611981231158639
+
   - title: Mobility-as-a-Service and Demand-Responsive Transport - Practical Implementation in Traditional Forecasting Models
     publishedIn:
-      name: Transportation Research Record (16), 9033-9044.
+      name: Transportation Research Record 2675 (2), 15-24.
       date: 2021
     authors:
       - name: Pedro Camargo
@@ -71,7 +96,7 @@ publications:
 
   - title: Structural Commodity Generation Model that Uses Public Data - Geographic Scalability and Supply Chain Elasticity Analysis
     publishedIn:
-      name: Journal of the Transportation Research Board, 73-83.
+      name: Transportation Research Record 2378 (1), 73-83.
       date: 2013
     authors:
       - name: Fatemeh Ranaiefar
@@ -86,3 +111,15 @@ publications:
       url: https://journals.sagepub.com/doi/10.3141/2378-08?icid=int.sj-abstract.citing-articles.70
     categories: ["transportmodeling", "freight"]
     tags: ["Freight Modeling"]
+
+  - title: Um modelo híbrido simulação-otimização para análise de capacidade de um sistema de transporte ferroviário de granéis agrícolas em ciclo fechado
+    publishedIn:
+      name: Journal of Transport Literature 6 (2), 33-65 (in Portuguese).
+      date: 2012
+    authors:
+      - name: Pedro Camargo
+        url: https://www.linkedin.com/in/pedrocamargo/
+      - name: Claudio Barbieri da Cunha
+    paper:
+      summary: Combines discrete-event simulation with a search heuristic to find the dispatching and queueing rules that increase the capacity of a closed-loop railway moving grain, applied to the rail corridor serving the Port of Tubarão in Brazil.
+      url: https://doi.org/10.1590/S2238-10312012000200003
