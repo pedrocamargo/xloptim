@@ -1,12 +1,12 @@
 @font-face {
   font-family: Mulish;
-  src: url(/google-fonts/Mulish/Mulish-VariableFont_wght.ttf) format("truetype");
+  src: url(../google-fonts/Mulish/Mulish-VariableFont_wght.ttf) format("truetype");
   font-weight: 200 1000;
   font-display: swap;
 }
 @font-face {
   font-family: Mulish;
-  src: url(/google-fonts/Mulish/Mulish-Italic-VariableFont_wght.ttf) format("truetype");
+  src: url(../google-fonts/Mulish/Mulish-Italic-VariableFont_wght.ttf) format("truetype");
   font-weight: 200 1000;
   font-style: italic;
   font-display: swap;

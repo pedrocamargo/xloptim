@@ -10,4 +10,5 @@
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}" />
 {{ with resources.Get $site.openGraph.image }}<meta property="og:image" content="{{ .Permalink }}" />{{ end }}
+{{ if not hugo.IsProduction }}<meta name="robots" content="noindex" />{{ end }}
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}" />{{ end }}
