@@ -1,17 +1,28 @@
+{{ $current := slice }}
+{{ $past := slice }}
 {{ range .experiences }}
   {{ $company := .company }}
   {{ range .positions }}
-  <div class="entry">
-    <div class="when">{{ .start }} to {{ .end | default "present" }}</div>
-    <div>
-      <h3>{{ .designation }}</h3>
-      <p>{{ if $company.url }}<a href="{{ $company.url }}">{{ $company.name }}</a>{{ else }}{{ $company.name }}{{ end }}, {{ $company.location }}</p>
-      {{ with .responsibilities }}
-      <ul>
-        {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
-      </ul>
-      {{ end }}
-    </div>
-  </div>
+    {{ $role := merge . (dict "company" $company) }}
+    {{ if .end }}{{ $past = $past | append $role }}{{ else }}{{ $current = $current | append $role }}{{ end }}
   {{ end }}
+{{ end }}
+{{ range slice (dict "name" "Current" "roles" $current) (dict "name" "Past" "roles" $past) }}
+<div class="{{ lower .name }}">
+<h3 class="group">{{ .name }}</h3>
+{{ range .roles }}
+<div class="entry">
+  <div class="when">{{ .start }} to {{ .end | default "present" }}</div>
+  <div>
+    <h4>{{ .designation }}</h4>
+    <p>{{ if .company.url }}<a href="{{ .company.url }}">{{ .company.name }}</a>{{ else }}{{ .company.name }}{{ end }}, {{ .company.location }}</p>
+    {{ with .responsibilities }}
+    <ul>
+      {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+</div>
 {{ end }}

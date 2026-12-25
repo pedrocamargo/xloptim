@@ -103,6 +103,14 @@ a.wood-card:hover span { color: var(--link); text-decoration: underline; text-un
 /* Experience, education, publications */
 .entry { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 1px solid var(--line); }
 .when { color: var(--muted); }
+.entry h4 { font-size: 21px; }
+.group { margin: 0 0 14px; color: var(--link); font-size: 17px; }
+.past { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
+.past .group { color: var(--muted); font-size: 15px; }
+.past .entry { padding: 8px 0; border: 0; }
+.past h4 { font-size: 16px; font-weight: 700; }
+.past a { color: inherit; }
+.past ul { margin-top: 4px; color: var(--muted); }
 .entry h3 a { color: inherit; text-decoration: none; }
 .entry h3 a:hover { color: var(--link); text-decoration: underline; }
 .entry p { margin: 4px 0 0; color: var(--muted); }

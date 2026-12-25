@@ -5,7 +5,7 @@
     <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <div id="menu">
       <a href="{{ "/posts/" | relURL }}"{{ if eq $section "posts" }} class="active"{{ end }}>Posts</a>
-      <a href="{{ "/#experiences" | relURL }}">Experience</a>
+      <a href="{{ "/#experiences" | relURL }}">Roles</a>
       <a href="{{ "/#publications" | relURL }}">Publications</a>
       <a href="{{ "/gallery/" | relURL }}"{{ if eq $section "gallery" }} class="active"{{ end }}>Woodworking</a>
       <a href="{{ "/about/" | relURL }}"{{ if eq $section "about" }} class="active"{{ end }}>About</a>
