@@ -24,11 +24,11 @@ More [here](http://www.linkedin.com/in/pedrocamargo). Or just send me an e-mail 
 
 In the past, it was a website with tips and tools for using GIS, Python, MS Excel (hopefully nothing further on xl), and some proprietary modeling packages in the transportation modeling field.
 
-These days, it is a repository of some things I did in the past, and a space for some thoughts tgat do not fit elsewhere.
+These days, it is a repository of some things I did in the past, and a space for some thoughts that do not fit elsewhere.
 
 **Why?**
 
-In the past, because didn't see people sharing tools for transportation planning on the internet, and we should not be re-inventing the wheel all the time.
+In the past, because I didn't see people sharing tools for transportation planning on the internet, and we should not be re-inventing the wheel all the time.
 
 These days, because *why not?*.
 
@@ -37,7 +37,7 @@ These days, because *why not?*.
 In the past I have posted on:
 
 - Results of interesting analysis I have done in my research along with the tools/code used to do them;
-- Scripts and tools written and Python and Cython;
+- Scripts and tools written in Python and Cython;
 - Geodatabases and QGIS projects related to transportation;
 - model implementation ideas in TransCAD, Emme, Cube, and other platforms I get my hands on, along with Scripts written in their respective scripting languages;
 - Anything else related to transportation.
