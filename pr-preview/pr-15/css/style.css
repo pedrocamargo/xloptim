@@ -43,6 +43,7 @@ h3 { font-size: 21px; }
 
 .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .narrow { max-width: 824px; }
+.about { max-width: 1280px; }
 .block { padding-top: 60px; }
 .block:last-child { padding-bottom: 80px; }
 .block > h1, .block > h2 { margin-bottom: 28px; }
