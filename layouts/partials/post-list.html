@@ -1,0 +1,29 @@
+<div class="wrap block">
+  <div class="list-head">
+    <h1>{{ .Title }}</h1>
+    {{ partial "search-form.html" . }}
+  </div>
+  {{ if eq .Kind "taxonomy" }}
+  <ul class="terms">
+    {{ range .Data.Terms.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> {{ .Count }}</li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  {{ $paginator := .Paginate (where .RegularPagesRecursive "Layout" "!=" "search") 12 }}
+  <div class="cards">
+    {{ range $paginator.Pages }}
+      {{ partial "cards/post.html" . }}
+    {{ end }}
+  </div>
+  {{ if gt $paginator.TotalPages 1 }}
+  <nav class="pages" aria-label="Pages">
+    {{ with $paginator.Prev }}<a href="{{ .URL }}">Newer</a>{{ end }}
+    {{ range $paginator.Pagers }}
+    <a href="{{ .URL }}"{{ if eq . $paginator }} class="active" aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+    {{ end }}
+    {{ with $paginator.Next }}<a href="{{ .URL }}">Older</a>{{ end }}
+  </nav>
+  {{ end }}
+  {{ end }}
+</div>

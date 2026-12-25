@@ -1,0 +1,11 @@
+{{ range .publications }}
+<div class="entry">
+  <div class="when">{{ .publishedIn.date }}</div>
+  <div>
+    <h3><a href="{{ .paper.url }}">{{ .title }}</a></h3>
+    <p>{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if $a.url }}<a href="{{ $a.url }}">{{ $a.name }}</a>{{ else }}{{ $a.name }}{{ end }}{{ end }}</p>
+    <p>{{ .publishedIn.name }}</p>
+    <details><summary>Abstract</summary><p>{{ .paper.summary }}</p></details>
+  </div>
+</div>
+{{ end }}

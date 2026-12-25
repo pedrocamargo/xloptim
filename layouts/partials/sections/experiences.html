@@ -1,0 +1,17 @@
+{{ range .experiences }}
+  {{ $company := .company }}
+  {{ range .positions }}
+  <div class="entry">
+    <div class="when">{{ .start }} to {{ .end | default "present" }}</div>
+    <div>
+      <h3>{{ .designation }}</h3>
+      <p>{{ if $company.url }}<a href="{{ $company.url }}">{{ $company.name }}</a>{{ else }}{{ $company.name }}{{ end }}, {{ $company.location }}</p>
+      {{ with .responsibilities }}
+      <ul>
+        {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,12 @@
+{{ $author := site.Data.en.author }}
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© {{ now.Format "2006" }} {{ $author.name }}</span>
+    <span class="links">
+      <a href="mailto:{{ $author.contactInfo.email }}">{{ $author.contactInfo.email }}</a>
+      <a href="https://github.com/{{ $author.contactInfo.github }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ $author.contactInfo.linkedin }}">LinkedIn</a>
+      <a href="{{ "/index.xml" | relURL }}">RSS</a>
+    </span>
+  </div>
+</footer>
