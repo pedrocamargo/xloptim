@@ -31,13 +31,13 @@ experiences:
       location: Brisbane, Australia
       # overview: About the company
     positions:
-      - designation: Director
+      - designation: Founder and Managing Director
         start: Jun 2019
         # end: May 2017
         responsibilities:
-          - Leading the Transport model development practice
-          - Business Development
           - Company management
+          - Business Development
+          - Freight modelling practice lead
 
   - company:
       name: AequilibraE
@@ -50,18 +50,6 @@ experiences:
         # end: Jan 2016
         responsibilities:
           - Developing an open source transportation modeling software www.aequilibrae.com
-
-  - company:
-      name: PHYLA.earth
-      url: "https://www.phyla.earth"
-      location: Zambia (remote)
-      # overview: About the company
-    positions:
-      - designation: Associate
-        start: Jun 2021
-        # end: Jan 2016
-        responsibilities:
-          # - 
 
   - company:
       name: Subscribbe
