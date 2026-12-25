@@ -1,0 +1,14 @@
+{{- $site := hugo.Data.en.site -}}
+{{- $description := $site.description -}}
+{{- if not .IsHome -}}
+  {{- $description = .Description | default (.Summary | plainify | htmlUnescape | truncate 160) | default .Title -}}
+{{- end -}}
+<meta name="description" content="{{ $description }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:title" content="{{ .Title | default site.Title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}" />
+{{ with resources.Get $site.openGraph.image }}<meta property="og:image" content="{{ .Permalink }}" />{{ end }}
+{{ if not hugo.IsProduction }}<meta name="robots" content="noindex" />{{ end }}
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}" />{{ end }}

@@ -7,41 +7,24 @@
   feed, the site search index and the posts sidebar.
 */}}
 
-{{ define "header" }}
-<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Title }}{{ end }}" />
+{{ define "head" }}
 <meta name="robots" content="noindex, nofollow, noarchive" />
-<link rel="stylesheet" href="{{ "/css/layouts/single.css" | relURL }}"/>
-<!--================= custom style overrides =========================-->
-<link rel="stylesheet" href="{{ "/css/style.css" | relURL }}"/>
+<link rel="stylesheet" href="{{ "/fontawesome/css/all.min.css" | relURL }}" />
 {{ end }}
 
-{{ define "navbar" }}
-    {{ partial "navigators/navbar-3.html" . }}
-{{ end }}
-
-{{ define "content" }}
-<section class="content-section about-section unlisted-section mt-5" id="content-section">
-  <div class="content">
-      <div class="page-content">
-        <h1 class="text-center mb-4">{{ .Title }}</h1>
-        <div class="post-content">
-          {{ .Content }}
-        </div>
-        {{ with .Params.actions }}
-        <div class="unlisted-actions">
-          {{ range . }}
-          <a class="btn unlisted-action{{ if .primary }} unlisted-action-primary{{ end }}" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
-            {{ with .icon }}<i class="{{ . }}"></i>{{ end }}
-            {{ .label }}
-          </a>
-          {{ end }}
-        </div>
-        {{ end }}
-      </div>
+{{ define "main" }}
+<article class="wrap block narrow">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  {{ with .Params.actions }}
+  <div class="actions">
+    {{ range . }}
+    <a class="button{{ if not .primary }} outline{{ end }}" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
+      {{ with .icon }}<i class="{{ . }}"></i>{{ end }}
+      {{ .label }}
+    </a>
+    {{ end }}
   </div>
-</section>
-{{ end }}
-
-{{ define "scripts" }}
-<script src="{{ "/js/single.js" | relURL }}"></script>
+  {{ end }}
+</article>
 {{ end }}

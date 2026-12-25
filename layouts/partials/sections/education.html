@@ -1,0 +1,14 @@
+{{ range .degrees }}
+<div class="entry">
+  <div class="when">{{ .timeframe }}</div>
+  <div>
+    <h3>{{ .name }}</h3>
+    <p>{{ .institution.name }}</p>
+    {{ with .publications }}
+    <ul>
+      {{ range . }}<li>{{ .title }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
